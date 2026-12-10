@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paramus Varsity Girls Basketball — Chaney Chart 2026–2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* Smooth flash animations for instant sideline logging feedback */
+    @keyframes flashGreen {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.85); transform: scale(0.97); }
+      50% { box-shadow: 0 0 0 10px rgba(22, 163, 74, 0); transform: scale(1.01); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); transform: scale(1); }
+    }
+    @keyframes flashRed {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.85); transform: scale(0.97); }
+      50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); transform: scale(1.01); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); transform: scale(1); }
+    }
+    @keyframes flashAmber {
+      0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.85); transform: scale(0.97); }
+      50% { box-shadow: 0 0 0 10px rgba(217, 119, 6, 0); transform: scale(1.01); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); transform: scale(1); }
+    }
+    .animate-flash-green { animation: flashGreen 0.35s ease-out; }
+    .animate-flash-red { animation: flashRed 0.35s ease-out; }
+    .animate-flash-amber { animation: flashAmber 0.35s ease-out; }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    /* Print styling for 1-page Player Progress Cards */
+    @media print {
+      body { background: #FFFFFF !important; color: #0F172A !important; }
+      .no-print { display: none !important; }
+      #printCardContainer {
+        display: block !important;
+        position: static !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .print-light-card {
+        background: #F8FAFC !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="no-print sticky top-0 z-30 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 px-3 py-2.5 lg:px-5">
+    <div class="max-w-[1600px] mx-auto flex flex-col gap-2.5">
+      <!-- Row 1: Brand, Practice Label, View Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-black text-white text-sm shadow-lg shadow-blue-900/40 shrink-0">
+            PV
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+              PARAMUS VARSITY GIRLS BASKETBALL
+            </h1>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>Chaney Chart 2026–2027</span>
+              <span>•</span>
+              <input
+                id="practiceLabelInput"
+                type="text"
+                aria-label="Practice Date or Label"
+                class="bg-slate-800/80 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-slate-200 focus:outline-none focus:border-blue-500 w-36 sm:w-44"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- View Switcher -->
+        <nav class="flex items-center bg-[#1E293B] p-1 rounded-xl border border-slate-700/80">
+          <button onclick="setView('live')" id="nav-live" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+            Live Chart
+          </button>
+          <button onclick="setView('leaderboard')" id="nav-leaderboard" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+            Leaderboard &amp; Cards
+          </button>
+          <button onclick="setView('export')" id="nav-export" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+            Export &amp; History
+          </button>
+        </nav>
+      </div>
+
+      <!-- Row 2: Live Controls (Shown primarily in Live Chart view) -->
+      <div id="liveControlBar" class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
+        <!-- Giant Charting Live / Paused Toggle -->
+        <button
+          id="liveToggleBtn"
+          onclick="toggleLiveCharting()"
+          class="flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide transition-all shadow-lg active:scale-95 min-w-[175px]"
+        >
+          <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+          <span id="liveToggleText">CHARTING LIVE</span>
+        </button>
+
+        <!-- Drill Selector + Mode Toggle -->
+        <div class="flex flex-wrap items-center gap-2 flex-1 justify-center sm:justify-start lg:justify-center">
+          <div class="flex items-center gap-1.5 bg-[#1E293B] border border-slate-700 rounded-xl px-2.5 py-1.5">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold hidden sm:inline">Drill:</span>
+            <select
+              id="drillSelect"
+              onchange="handleDrillChange(this.value)"
+              class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer pr-1"
+            >
+              <option value="5v5 Scrimmage" class="bg-slate-800">5v5 Scrimmage</option>
+              <option value="5v5 Shell Defense" class="bg-slate-800">5v5 Shell Defense</option>
+              <option value="Half-Court Offense" class="bg-slate-800">Half-Court Offense</option>
+              <option value="Transition" class="bg-slate-800">Transition</option>
+              <option value="Custom Drill" class="bg-slate-800">Custom Drill...</option>
+            </select>
+            <input
+              id="customDrillInput"
+              type="text"
+              placeholder="Enter drill..."
+              oninput="state.customDrillName = this.value; saveState();"
+              class="hidden bg-slate-900 border border-slate-600 rounded-md px-2 py-0.5 text-xs text-white w-28 focus:outline-none focus:border-blue-500"
+            />
+          </div>
+
+          <!-- 5-Player vs 5v5 Mode Toggle -->
+          <div class="flex items-center bg-[#1E293B] p-1 rounded-xl border border-slate-700">
+            <button
+              id="mode-5"
+              onclick="setCourtMode('5')"
+              class="px-3 py-1 rounded-lg text-xs font-bold transition-all"
+            >
+              5-Player
+            </button>
+            <button
+              id="mode-10"
+              onclick="setCourtMode('10')"
+              class="px-3 py-1 rounded-lg text-xs font-bold transition-all"
+            >
+              5v5 (10-Player)
+            </button>
+          </div>
+        </div>
+
+        <!-- Prominent Undo Last Button -->
+        <button
+          id="undoBtn"
+          onclick="undoLastEvent()"
+          class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-400 font-bold text-xs sm:text-sm transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <span>↩</span>
+          <span>UNDO LAST</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 lg:p-4 flex flex-col">
+
+    <!-- ==================== VIEW 1: LIVE CHART ==================== -->
+    <section id="view-live" class="flex-1 flex flex-col gap-3">
+      <!-- Split Console Grid -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+
+        <!-- LEFT COLUMN: PLAYER PANEL (4 cols on lg) -->
+        <div class="lg:col-span-4 bg-[#1E293B] border border-slate-700/80 rounded-2xl p-3 flex flex-col gap-2.5">
+          <!-- Left Header Controls -->
+          <div id="playerPanelControls" class="flex items-center justify-between gap-2">
+            <!-- Populated dynamically based on 5-Player vs 5v5 mode -->
+          </div>
+
+          <!-- Player Tiles Container -->
+          <div id="playerTilesContainer" class="flex flex-col gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: STAT PANEL (8 cols on lg) -->
+        <div class="lg:col-span-8 bg-[#1E293B] border border-slate-700/80 rounded-2xl p-3 flex flex-col gap-3 relative">
+          <!-- Paused Overlay Banner -->
+          <div
+            id="pausedBanner"
+            class="hidden bg-amber-500/15 border border-amber-500/40 text-amber-300 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold flex items-center justify-between"
+          >
+            <span>⏸ Charting is PAUSED (water break / teaching). Tap <strong>CHARTING LIVE</strong> above to resume.</span>
+            <button onclick="toggleLiveCharting()" class="px-2.5 py-1 rounded-lg bg-[#16A34A] text-white text-xs font-bold hover:bg-green-500">
+              Resume
+            </button>
+          </div>
+
+          <!-- Active Player Context & Stat Category Tabs -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+              <button onclick="setStatTab('defense')" id="tab-defense" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">
+                DEFENSE (13)
+              </button>
+              <button onclick="setStatTab('offense')" id="tab-offense" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">
+                OFFENSE (10)
+              </button>
+              <button onclick="setStatTab('additional')" id="tab-additional" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">
+                ADDITIONAL (7)
+              </button>
+              <button onclick="setStatTab('all')" id="tab-all" class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all">
+                ALL 30
+              </button>
+            </div>
+            <div id="activePlayerBadge" class="text-xs font-semibold text-blue-300 bg-blue-950/60 border border-blue-800/60 px-3 py-1.5 rounded-xl truncate">
+              Logging for: —
+            </div>
+          </div>
+
+          <!-- Stat Buttons Grid -->
+          <div id="statButtonsContainer" class="flex flex-col gap-3 transition-opacity duration-200">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM RECENT LOG TICKER -->
+      <div class="bg-[#1E293B] border border-slate-700/80 rounded-2xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Recent Log</span>
+          <span id="eventCountPill" class="text-[11px] font-bold bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full border border-slate-700">0 events</span>
+        </div>
+        <div id="recentLogTicker" class="flex-1 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          <span class="text-slate-500 italic">No stats logged yet. Select a player on the left and tap a stat on the right.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: LEADERBOARD & CARDS ==================== -->
+    <section id="view-leaderboard" class="hidden flex-1 flex flex-col gap-4">
+      <div class="bg-[#1E293B] border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Playing-Time &amp; Practice-Effort Leaderboard</h2>
+            <p class="text-xs text-slate-400">Tap any player row to open their 1-page printable "Keep / Fix" Progress Card.</p>
+          </div>
+          <!-- Scope Toggle: Current Practice vs Season Cumulative -->
+          <div class="flex items-center bg-[#0F172A] p-1 rounded-xl border border-slate-700">
+            <button onclick="setReportScope('current')" id="scope-current" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">
+              Current Practice
+            </button>
+            <button onclick="setReportScope('season')" id="scope-season" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all">
+              Season Cumulative
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary KPI Strip -->
+        <div id="leaderboardKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Ranked Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-700/80">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900/90 text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-700">
+                <th class="py-3 px-3 font-bold">Rank</th>
+                <th class="py-3 px-3 font-bold">Player</th>
+                <th class="py-3 px-3 font-bold">Pos</th>
+                <th class="py-3 px-3 font-bold text-right">Total</th>
+                <th class="py-3 px-3 font-bold text-right">Defense</th>
+                <th class="py-3 px-3 font-bold text-right">Offense</th>
+                <th class="py-3 px-3 font-bold text-right">Additional</th>
+                <th class="py-3 px-3 font-bold text-right">Events</th>
+                <th class="py-3 px-3 font-bold text-right">Card</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody" class="divide-y divide-slate-800 text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXPORT & HISTORY ==================== -->
+    <section id="view-export" class="hidden flex-1 flex flex-col gap-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Export Card -->
+        <div class="bg-[#1E293B] border border-slate-700/80 rounded-2xl p-5 flex flex-col gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">1-Click Chaney Chart CSV Export</h2>
+            <p class="text-xs text-slate-400 mt-1">
+              Exports directly into the exact column order of <span class="text-slate-200 font-semibold">Copy of Chaney Chart.xlsx</span> (Player, Positions, all 30 metrics, Coach's Discretion, Total). Opens cleanly in Excel or Google Sheets.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              onclick="exportCSV('current')"
+              class="flex flex-col items-start gap-1 p-4 rounded-xl bg-[#16A34A]/15 hover:bg-[#16A34A]/25 border border-[#16A34A]/50 transition-all text-left active:scale-[0.99]"
+            >
+              <span class="text-sm font-extrabold text-green-400">⬇ Export Current Practice</span>
+              <span class="text-xs text-slate-300" id="exportCurrentSub">0 events logged today</span>
+            </button>
+            <button
+              onclick="exportCSV('season')"
+              class="flex flex-col items-start gap-1 p-4 rounded-xl bg-[#2563EB]/15 hover:bg-[#2563EB]/25 border border-[#2563EB]/50 transition-all text-left active:scale-[0.99]"
+            >
+              <span class="text-sm font-extrabold text-blue-400">⬇ Export Season Cumulative</span>
+              <span class="text-xs text-slate-300" id="exportSeasonSub">Current + archived practices</span>
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-white">Finish Practice &amp; Archive</h3>
+              <p class="text-xs text-slate-400">Saves today's chart to Practice History and resets the live board for tomorrow while keeping Season Cumulative totals intact.</p>
+            </div>
+            <button
+              onclick="openConfirmModal('archive')"
+              class="px-4 py-2.5 rounded-xl bg-[#D97706] hover:bg-amber-500 text-white font-bold text-xs sm:text-sm whitespace-nowrap shadow-lg active:scale-95 transition-all"
+            >
+              Save Practice &amp; Start New
+            </button>
+          </div>
+        </div>
+
+        <!-- Practice History Card -->
+        <div class="bg-[#1E293B] border border-slate-700/80 rounded-2xl p-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-extrabold text-white">Archived Practice History</h2>
+              <p class="text-xs text-slate-400">Stored locally on this device (works 100% offline).</p>
+            </div>
+            <span id="historyCountBadge" class="text-xs font-bold bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700">0 saved</span>
+          </div>
+
+          <div id="practiceHistoryList" class="flex flex-col gap-2 max-h-[360px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: SUB / LINEUP PICKER ==================== -->
+  <div id="subModal" class="no-print hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-[#1E293B] border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-700 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-white" id="subModalTitle">Select On-Court Lineup</h3>
+          <p class="text-xs text-slate-400" id="subModalSubtitle">Choose active players for the floor.</p>
+        </div>
+        <button onclick="closeSubModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <!-- 5v5 Team Selector Tabs inside modal -->
+      <div id="subModalTeamTabs" class="hidden px-4 pt-3 flex items-center gap-2">
+        <button onclick="setSubModalTeam('dark')" id="subTabDark" class="flex-1 py-2 rounded-xl text-xs font-extrabold border transition-all">
+          DARK PINNIES (<span id="darkCountBadge">5</span>/5)
+        </button>
+        <button onclick="setSubModalTeam('white')" id="subTabWhite" class="flex-1 py-2 rounded-xl text-xs font-extrabold border transition-all">
+          WHITE PINNIES (<span id="whiteCountBadge">5</span>/5)
+        </button>
+      </div>
+
+      <div id="subModalGrid" class="p-4 grid grid-cols-2 sm:grid-cols-4 gap-2 overflow-y-auto">
+        <!-- Populated dynamically with all 16 players -->
+      </div>
+
+      <div class="p-4 border-t border-slate-700 flex items-center justify-between bg-slate-900/60">
+        <span id="subModalStatus" class="text-xs font-semibold text-slate-300"></span>
+        <button onclick="closeSubModal()" class="px-5 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PLAYER PROGRESS CARD ("KEEP / FIX") ==================== -->
+  <div id="playerCardModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 overflow-y-auto">
+    <div id="printCardContainer" class="bg-[#1E293B] border border-slate-700 rounded-2xl max-w-2xl w-full my-auto overflow-hidden shadow-2xl">
+      <div id="playerCardContent" class="p-5 flex flex-col gap-4">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="no-print p-4 border-t border-slate-700 bg-slate-900/60 flex items-center justify-between">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2">
+          <span>🖨</span>
+          <span>Print / Save 1-Page PDF</span>
+        </button>
+        <button onclick="closePlayerCard()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMATION DIALOG (NO alert/confirm) ==================== -->
+  <div id="confirmModal" class="no-print hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#1E293B] border border-slate-700 rounded-2xl max-w-md w-full p-5 flex flex-col gap-4 shadow-2xl">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-white">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-300"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm">
+          Cancel
+        </button>
+        <button id="confirmActionBtn" class="px-4 py-2 rounded-xl bg-[#D97706] hover:bg-amber-500 text-white font-bold text-sm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 border border-slate-700 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+    <span id="toastIcon">✓</span>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED DATA DEFINITIONS (Paramus Varsity Girls Basketball 2026-2027)
+    // =========================================================================
+
+    const ROSTER = [
+      { id: 'p1',  name: 'Gianna',  pos: '1,2,3' },
+      { id: 'p2',  name: 'Alsie',   pos: '2,3,4' },
+      { id: 'p3',  name: 'Bryanna', pos: '4,5' },
+      { id: 'p4',  name: 'Shannon', pos: '4,5' },
+      { id: 'p5',  name: 'Emma',    pos: '2,3,4,5' },
+      { id: 'p6',  name: 'Sophia',  pos: '1,2,3' },
+      { id: 'p7',  name: 'Stella',  pos: '2,3,4' },
+      { id: 'p8',  name: 'Elissa',  pos: '4,5' },
+      { id: 'p9',  name: 'Delaney', pos: '2,3,4,5' },
+      { id: 'p10', name: 'Juliana', pos: '2,3,4,5' },
+      { id: 'p11', name: 'Karina',  pos: '1,2,3' },
+      { id: 'p12', name: 'Brianna', pos: '1,2,3' },
+      { id: 'p13', name: 'Sahar',   pos: '1,2,3' },
+      { id: 'p14', name: 'Abby',    pos: '4,5' },
+      { id: 'p15', name: 'Sema',    pos: '2,3,4,5' },
+      { id: 'p16', name: 'Tessa',   pos: '4,5' }
+    ];
+
+    // Exact 30 Chaney Chart Metrics grouped by category & UI structure
+    const METRICS = [
+      // DEFENSE (13)
+      { id: 'def_good_help',    label: 'Good Help',             pts:  3, cat: 'defense',    pair: 'help' },
+      { id: 'def_no_help',      label: 'No Help',               pts: -3, cat: 'defense',    pair: 'help' },
+      { id: 'def_strong_box',   label: 'Strong Box Out',        pts:  3, cat: 'defense',    pair: 'box' },
+      { id: 'def_no_box',       label: 'No Box Out',            pts: -3, cat: 'defense',    pair: 'box' },
+      { id: 'def_good_comm',    label: 'Good Communication',    pts:  3, cat: 'defense',    pair: 'comm' },
+      { id: 'def_bad_comm',     label: 'Bad Communication',     pts: -3, cat: 'defense',    pair: 'comm' },
+      { id: 'def_no_middle',    label: 'No Middle Allowed',     pts:  2, cat: 'defense',    pair: 'middle' },
+      { id: 'def_middle',       label: 'Middle Allowed',        pts: -2, cat: 'defense',    pair: 'middle' },
+      { id: 'def_charge',       label: 'Charge',                pts:  5, cat: 'defense',    pair: null },
+      { id: 'def_steal',        label: 'Steal',                 pts:  3, cat: 'defense',    pair: null },
+      { id: 'def_loose_ball',   label: 'Loose Ball',            pts:  3, cat: 'defense',    pair: null },
+      { id: 'def_deflection',   label: 'Deflection / Tap Outs', pts:  1, cat: 'defense',    pair: null },
+      { id: 'def_lapse',        label: 'Defensive Lapse',       pts: -3, cat: 'defense',    pair: null },
+
+      // OFFENSE (10)
+      { id: 'off_good_screen',  label: 'Good Screen',           pts:  2, cat: 'offense',    pair: 'screen' },
+      { id: 'off_no_screen',    label: 'No Screen',             pts: -2, cat: 'offense',    pair: 'screen' },
+      { id: 'off_sprint_layup', label: 'Sprinting to Layup',    pts:  5, cat: 'offense',    pair: 'effort' },
+      { id: 'off_jogging',      label: 'Jogging',               pts: -3, cat: 'offense',    pair: 'effort' },
+      { id: 'off_assist',       label: 'Assist / Good Pass',    pts:  3, cat: 'offense',    pair: null },
+      { id: 'off_oboard',       label: 'O Board',               pts:  2, cat: 'offense',    pair: null },
+      { id: 'off_bad_pass',     label: 'Bad Pass / Deflection', pts: -1, cat: 'offense',    pair: null },
+      { id: 'off_not_crashing', label: 'Not Crashing',          pts: -2, cat: 'offense',    pair: null },
+      { id: 'off_to',           label: 'T.O.',                  pts: -3, cat: 'offense',    pair: null },
+      { id: 'off_missed_layup', label: 'Missed Layup',          pts: -5, cat: 'offense',    pair: null },
+
+      // ADDITIONAL (6 paired + Coach's Discretion = 7)
+      { id: 'add_trans_def_good', label: 'Transition Defense Good', pts:  2, cat: 'additional', pair: 'tdef' },
+      { id: 'add_trans_def_bad',  label: 'Transition Defense Bad',  pts: -2, cat: 'additional', pair: 'tdef' },
+      { id: 'add_play_aw_good',   label: 'Play Awareness Good',     pts:  3, cat: 'additional', pair: 'aware' },
+      { id: 'add_play_aw_bad',    label: 'Play Awareness Bad',      pts: -3, cat: 'additional', pair: 'aware' },
+      { id: 'add_trans_off_good', label: 'Transition Offense Good', pts:  2, cat: 'additional', pair: 'toff' },
+      { id: 'add_trans_off_bad',  label: 'Transition Offense Bad',  pts: -2, cat: 'additional', pair: 'toff' }
+    ];
+
+    const METRIC_MAP = Object.fromEntries(METRICS.map(m => [m.id, m]));
+    const STORAGE_KEY = 'paramus_chaney_chart_2026_2027_v1';
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+
+    function getTodayLabel() {
+      const d = new Date();
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function createDefaultState() {
+      return {
+        view: 'live',                  // 'live' | 'leaderboard' | 'export'
+        reportScope: 'current',        // 'current' | 'season'
+        isLive: true,
+        practiceLabel: getTodayLabel(),
+        drill: '5v5 Scrimmage',
+        customDrillName: '',
+        courtMode: '10',               // '5' | '10'
+        activeStatTab: 'defense',      // 'defense' | 'offense' | 'additional' | 'all'
+        selectedPlayerId: 'p1',
+        // Active lineups
+        active5: ['p1', 'p6', 'p2', 'p5', 'p3'],
+        dark5:   ['p1', 'p6', 'p2', 'p5', 'p3'],
+        white5:  ['p11', 'p12', 'p7', 'p9', 'p4'],
+        defenseTeam: 'dark',           // 'dark' | 'white' (in 5v5 mode)
+        // Current practice event log
+        events: [],
+        // Archived practices for season cumulative totals
+        history: []
+      };
+    }
+
+    let state = loadState();
+    let subModalTargetTeam = 'dark'; // 'active5' | 'dark' | 'white'
+    let pendingConfirmAction = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch (err) {
+        console.error('Failed to load state from localStorage:', err);
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+    }
+
+    // =========================================================================
+    // 3. AGGREGATION & SCORING ENGINE
+    // =========================================================================
+
+    function getEventsForScope(scope) {
+      if (scope === 'current') return state.events;
+      const archived = state.history.flatMap(h => h.events || []);
+      return [...archived, ...state.events];
+    }
+
+    function computePlayerStats(eventsList) {
+      const stats = {};
+      ROSTER.forEach(p => {
+        stats[p.id] = {
+          player: p,
+          total: 0,
+          defense: 0,
+          offense: 0,
+          additional: 0,
+          discretion: 0,
+          eventCount: 0,
+          counts: {},      // metricId -> count
+          pointsByMetric: {} // metricId -> net points
+        };
+      });
+
+      eventsList.forEach(ev => {
+        const rec = stats[ev.playerId];
+        if (!rec) return;
+        rec.total += ev.pts;
+        rec.eventCount += 1;
+
+        if (ev.metricId === 'coach_discretion') {
+          rec.additional += ev.pts;
+          rec.discretion += ev.pts;
+          rec.counts['coach_discretion'] = (rec.counts['coach_discretion'] || 0) + 1;
+          rec.pointsByMetric['coach_discretion'] = (rec.pointsByMetric['coach_discretion'] || 0) + ev.pts;
+        } else {
+          const m = METRIC_MAP[ev.metricId];
+          if (m) {
+            rec[m.cat] += ev.pts;
+            rec.counts[m.id] = (rec.counts[m.id] || 0) + 1;
+            rec.pointsByMetric[m.id] = (rec.pointsByMetric[m.id] || 0) + ev.pts;
+          }
+        }
+      });
+
+      return stats;
+    }
+
+    // =========================================================================
+    // 4. CORE INTERACTIONS (LOGGING, UNDO, POSSESSION, DRILLS)
+    // =========================================================================
+
+    function logStat(metricId, customPts = null, btnEl = null) {
+      if (!state.isLive) {
+        showToast('Charting is PAUSED. Resume live charting first.', '⏸');
+        return;
+      }
+
+      const player = ROSTER.find(p => p.id === state.selectedPlayerId);
+      if (!player) {
+        showToast('Select a player on the left first.', '⚠');
+        return;
+      }
+
+      let label = "Coach's Discretion";
+      let pts = customPts;
+      if (metricId !== 'coach_discretion') {
+        const m = METRIC_MAP[metricId];
+        if (!m) return;
+        label = m.label;
+        pts = m.pts;
+      }
+
+      const drillName = state.drill === 'Custom Drill'
+        ? (state.customDrillName.trim() || 'Custom Drill')
+        : state.drill;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+
+      const event = {
+        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        timestamp: timeStr,
+        drill: drillName,
+        playerId: player.id,
+        playerName: player.name,
+        metricId,
+        label,
+        pts
+      };
+
+      state.events.unshift(event);
+      saveState();
+
+      // Instant visual feedback flash
+      if (btnEl) {
+        const animClass = metricId === 'coach_discretion'
+          ? 'animate-flash-amber'
+          : (pts >= 0 ? 'animate-flash-green' : 'animate-flash-red');
+        btnEl.classList.remove('animate-flash-green', 'animate-flash-red', 'animate-flash-amber');
+        void btnEl.offsetWidth;
+        btnEl.classList.add(animClass);
+      }
+
+      renderPlayerPanel();
+      renderRecentLog();
+      updateUndoButton();
+
+      const sign = pts > 0 ? `+${pts}` : `${pts}`;
+      showToast(`${player.name}: ${label} (${sign})`, pts >= 0 ? '✓' : '!');
+    }
+
+    function undoLastEvent() {
+      if (state.events.length === 0) return;
+      const removed = state.events.shift();
+      saveState();
+      renderAll();
+      const sign = removed.pts > 0 ? `+${removed.pts}` : `${removed.pts}`;
+      showToast(`Undid: ${removed.playerName} — ${removed.label} (${sign})`, '↩');
+    }
+
+    function selectPlayer(playerId) {
+      state.selectedPlayerId = playerId;
+
+      // In 5v5 mode, auto-switch right panel to DEFENSE or OFFENSE based on team possession
+      if (state.courtMode === '10') {
+        const isDark = state.dark5.includes(playerId);
+        const isWhite = state.white5.includes(playerId);
+        if (isDark || isWhite) {
+          const team = isDark ? 'dark' : 'white';
+          const autoTab = (team === state.defenseTeam) ? 'defense' : 'offense';
+          if (state.activeStatTab === 'defense' || state.activeStatTab === 'offense') {
+            state.activeStatTab = autoTab;
+          }
+        }
+      }
+
+      saveState();
+      renderPlayerPanel();
+      renderStatPanel();
+    }
+
+    function flipPossession() {
+      state.defenseTeam = state.defenseTeam === 'dark' ? 'white' : 'dark';
+
+      // Auto-sync right panel tab to selected player's new role
+      const isDark = state.dark5.includes(state.selectedPlayerId);
+      const team = isDark ? 'dark' : 'white';
+      if (state.activeStatTab === 'defense' || state.activeStatTab === 'offense') {
+        state.activeStatTab = (team === state.defenseTeam) ? 'defense' : 'offense';
+      }
+
+      saveState();
+      renderPlayerPanel();
+      renderStatPanel();
+      const defLabel = state.defenseTeam === 'dark' ? 'DARK on Defense' : 'WHITE on Defense';
+      showToast(`Possession flipped — ${defLabel}`, '⇄');
+    }
+
+    function toggleLiveCharting() {
+      state.isLive = !state.isLive;
+      saveState();
+      renderHeaderControls();
+      renderStatPanel();
+    }
+
+    function handleDrillChange(val) {
+      state.drill = val;
+      // Smartly default the active stat tab based on drill
+      if (val === '5v5 Shell Defense') state.activeStatTab = 'defense';
+      else if (val === 'Half-Court Offense') state.activeStatTab = 'offense';
+      else if (val === 'Transition') state.activeStatTab = 'additional';
+
+      saveState();
+      renderHeaderControls();
+      renderStatPanel();
+    }
+
+    function setCourtMode(mode) {
+      state.courtMode = mode;
+      // Ensure selected player is visible in the active mode
+      const visibleIds = mode === '5' ? state.active5 : [...state.dark5, ...state.white5];
+      if (!visibleIds.includes(state.selectedPlayerId) && visibleIds.length > 0) {
+        state.selectedPlayerId = visibleIds[0];
+      }
+      saveState();
+      renderHeaderControls();
+      renderPlayerPanel();
+      renderStatPanel();
+    }
+
+    function setStatTab(tab) {
+      state.activeStatTab = tab;
+      saveState();
+      renderStatPanel();
+    }
+
+    function setView(view) {
+      state.view = view;
+      saveState();
+      renderAll();
+    }
+
+    function setReportScope(scope) {
+      state.reportScope = scope;
+      saveState();
+      renderLeaderboard();
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+
+    function renderAll() {
+      // View visibility
+      ['live', 'leaderboard', 'export'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', state.view !== v);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (state.view === v) {
+          navBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#2563EB] text-white shadow transition-all';
+        } else {
+          navBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all';
+        }
+      });
+
+      document.getElementById('liveControlBar').classList.toggle('hidden', state.view !== 'live');
+
+      renderHeaderControls();
+      if (state.view === 'live') {
+        renderPlayerPanel();
+        renderStatPanel();
+        renderRecentLog();
+      } else if (state.view === 'leaderboard') {
+        renderLeaderboard();
+      } else if (state.view === 'export') {
+        renderExportView();
+      }
+    }
+
+    function renderHeaderControls() {
+      const labelInput = document.getElementById('practiceLabelInput');
+      if (document.activeElement !== labelInput) {
+        labelInput.value = state.practiceLabel;
+      }
+
+      // Live / Paused button
+      const liveBtn = document.getElementById('liveToggleBtn');
+      const liveDot = document.getElementById('liveDot');
+      const liveText = document.getElementById('liveToggleText');
+      if (state.isLive) {
+        liveBtn.className = 'flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide transition-all shadow-lg active:scale-95 min-w-[175px] bg-[#16A34A] hover:bg-green-500 text-white shadow-green-900/40';
+        liveDot.className = 'w-2.5 h-2.5 rounded-full bg-white animate-pulse';
+        liveText.textContent = 'CHARTING LIVE';
+      } else {
+        liveBtn.className = 'flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm tracking-wide transition-all shadow-lg active:scale-95 min-w-[175px] bg-slate-700 hover:bg-slate-600 text-amber-300 border border-amber-500/50';
+        liveDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+        liveText.textContent = '⏸ PAUSED';
+      }
+
+      // Drill selector
+      document.getElementById('drillSelect').value = state.drill;
+      const customInput = document.getElementById('customDrillInput');
+      customInput.classList.toggle('hidden', state.drill !== 'Custom Drill');
+      if (document.activeElement !== customInput) {
+        customInput.value = state.customDrillName;
+      }
+
+      // Mode toggle
+      const m5 = document.getElementById('mode-5');
+      const m10 = document.getElementById('mode-10');
+      m5.className = state.courtMode === '5'
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-[#2563EB] text-white transition-all'
+        : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+      m10.className = state.courtMode === '10'
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-[#2563EB] text-white transition-all'
+        : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+
+      updateUndoButton();
+    }
+
+    function updateUndoButton() {
+      const btn = document.getElementById('undoBtn');
+      btn.disabled = state.events.length === 0;
+    }
+
+    function formatScoreBadge(score) {
+      const sign = score > 0 ? `+${score}` : `${score}`;
+      let cls = 'bg-slate-900 text-slate-300 border-slate-700';
+      if (score > 0) cls = 'bg-[#16A34A]/20 text-green-400 border-[#16A34A]/50';
+      else if (score < 0) cls = 'bg-[#DC2626]/20 text-red-400 border-[#DC2626]/50';
+      return `<span class="px-2.5 py-1 rounded-lg border font-extrabold text-xs sm:text-sm min-w-[44px] text-center ${cls}">${sign}</span>`;
+    }
+
+    function renderPlayerPanel() {
+      const controlsEl = document.getElementById('playerPanelControls');
+      const containerEl = document.getElementById('playerTilesContainer');
+      const statsMap = computePlayerStats(state.events);
+
+      if (state.courtMode === '5') {
+        controlsEl.innerHTML = `
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">On Court (Active 5)</span>
+          <button onclick="openSubModal('active5')" class="px-3 py-1.5 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-xs font-bold transition-all active:scale-95">
+            Sub / Lineup
+          </button>
+        `;
+
+        containerEl.innerHTML = state.active5.map(pid => {
+          const p = ROSTER.find(r => r.id === pid);
+          if (!p) return '';
+          const score = statsMap[pid].total;
+          const isSelected = state.selectedPlayerId === pid;
+          return `
+            <button
+              onclick="selectPlayer('${pid}')"
+              class="w-full flex items-center justify-between p-3.5 rounded-xl border-2 text-left transition-all active:scale-[0.98] ${
+                isSelected
+                  ? 'bg-[#2563EB]/25 border-[#2563EB] shadow-lg shadow-blue-950/50'
+                  : 'bg-[#0F172A]/80 border-slate-700/80 hover:border-slate-500'
+              }"
+            >
+              <div>
+                <div class="text-base font-extrabold text-white leading-tight">${p.name}</div>
+                <div class="text-xs text-slate-400 mt-0.5">
+                  Pos: ${p.pos} ${isSelected ? '<span class="text-blue-400 font-bold">• SELECTED</span>' : ''}
+                </div>
+              </div>
+              ${formatScoreBadge(score)}
+            </button>
+          `;
+        }).join('');
+      } else {
+        // 5v5 (10-Player) Scrimmage Mode
+        controlsEl.innerHTML = `
+          <button
+            onclick="flipPossession()"
+            class="flex-1 py-2 px-3 rounded-xl bg-[#D97706] hover:bg-amber-500 text-white text-xs font-extrabold tracking-wide shadow transition-all active:scale-95 flex items-center justify-center gap-1.5"
+          >
+            <span>⇄</span>
+            <span>FLIP POSSESSION</span>
+          </button>
+          <button
+            onclick="openSubModal('dark')"
+            class="py-2 px-3 rounded-xl bg-[#2563EB] hover:bg-blue-500 text-white text-xs font-bold transition-all active:scale-95"
+          >
+            Sub
+          </button>
+        `;
+
+        const darkRole = state.defenseTeam === 'dark' ? 'DEFENSE' : 'OFFENSE';
+        const whiteRole = state.defenseTeam === 'white' ? 'DEFENSE' : 'OFFENSE';
+
+        const renderTeamGroup = (teamIds, label, role, dotClass) => {
+          const roleBadge = role === 'DEFENSE'
+            ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-300 border border-blue-500/40">DEFENSE</span>'
+            : '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">OFFENSE</span>';
+
+          const rows = teamIds.map(pid => {
+            const p = ROSTER.find(r => r.id === pid);
+            if (!p) return '';
+            const score = statsMap[pid].total;
+            const isSelected = state.selectedPlayerId === pid;
+            return `
+              <button
+                onclick="selectPlayer('${pid}')"
+                class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl border text-left transition-all active:scale-[0.98] ${
+                  isSelected
+                    ? 'bg-[#2563EB]/25 border-[#2563EB] shadow'
+                    : 'bg-[#0F172A]/80 border-slate-700/70 hover:border-slate-500'
+                }"
+              >
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-3 h-3 rounded-full shrink-0 ${dotClass}"></span>
+                  <div class="truncate">
+                    <span class="text-sm font-bold text-white">${p.name}</span>
+                    <span class="text-[11px] text-slate-400 ml-1.5">(${p.pos})</span>
+                  </div>
+                </div>
+                ${formatScoreBadge(score)}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">${label}</span>
+                ${roleBadge}
+              </div>
+              <div class="flex flex-col gap-1.5">${rows}</div>
+            </div>
+          `;
+        };
+
+        containerEl.innerHTML = `
+          ${renderTeamGroup(state.dark5, 'Dark Pinnies (5)', darkRole, 'bg-slate-900 border-2 border-blue-400')}
+          <div class="border-t border-slate-700/80 my-0.5"></div>
+          ${renderTeamGroup(state.white5, 'White Pinnies (5)', whiteRole, 'bg-white border-2 border-slate-400')}
+        `;
+      }
+    }
+
+    function renderStatPanel() {
+      // Paused banner & dimming
+      document.getElementById('pausedBanner').classList.toggle('hidden', state.isLive);
+      const statContainer = document.getElementById('statButtonsContainer');
+      statContainer.classList.toggle('opacity-40', !state.isLive);
+      statContainer.classList.toggle('pointer-events-none', !state.isLive);
+
+      // Tabs styling
+      ['defense', 'offense', 'additional', 'all'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        el.className = state.activeStatTab === t
+          ? 'px-3 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-[#2563EB] text-white shadow transition-all'
+          : 'px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-[#0F172A] text-slate-400 hover:text-white border border-slate-700/80 transition-all';
+      });
+
+      // Active player badge
+      const player = ROSTER.find(p => p.id === state.selectedPlayerId);
+      const badgeEl = document.getElementById('activePlayerBadge');
+      if (player) {
+        let teamTag = '';
+        if (state.courtMode === '10') {
+          const isDark = state.dark5.includes(player.id);
+          const role = (isDark ? 'dark' : 'white') === state.defenseTeam ? 'DEF' : 'OFF';
+          teamTag = ` [${isDark ? 'DARK' : 'WHITE'} • ${role}]`;
+        }
+        badgeEl.textContent = `Logging for: ${player.name} (${player.pos})${teamTag}`;
+      }
+
+      // Build sections to render
+      const categories = state.activeStatTab === 'all'
+        ? ['defense', 'offense', 'additional']
+        : [state.activeStatTab];
+
+      let html = '';
+
+      categories.forEach(cat => {
+        const catMetrics = METRICS.filter(m => m.cat === cat);
+        const pairedGroups = {};
+        const singles = [];
+
+        catMetrics.forEach(m => {
+          if (m.pair) {
+            if (!pairedGroups[m.pair]) pairedGroups[m.pair] = [];
+            pairedGroups[m.pair].push(m);
+          } else {
+            singles.push(m);
+          }
+        });
+
+        if (state.activeStatTab === 'all') {
+          html += `<div class="text-xs font-extrabold uppercase tracking-wider text-blue-400 pt-1 border-b border-slate-700/80 pb-1">${cat}</div>`;
+        }
+
+        // Paired opposites side-by-side (Green left, Red right)
+        const pairKeys = Object.keys(pairedGroups);
+        if (pairKeys.length > 0) {
+          html += `<div class="flex flex-col gap-2">`;
+          pairKeys.forEach(k => {
+            const pair = pairedGroups[k];
+            const pos = pair.find(m => m.pts > 0);
+            const neg = pair.find(m => m.pts < 0);
+            html += `
+              <div class="grid grid-cols-2 gap-2">
+                ${pos ? renderStatButton(pos, true) : ''}
+                ${neg ? renderStatButton(neg, true) : ''}
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        // Single-event buttons
+        if (singles.length > 0) {
+          html += `
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
+              ${singles.map(m => renderStatButton(m, false)).join('')}
+            </div>
+          `;
+        }
+
+        // Coach's Discretion Quick Bar (shown in Additional, All, or bottom of Defense/Offense)
+        if (cat === 'additional' || state.activeStatTab !== 'all') {
+          if (cat === 'additional' || (state.activeStatTab !== 'all' && cat === state.activeStatTab)) {
+            html += renderCoachDiscretionBar();
+          }
+        }
+      });
+
+      statContainer.innerHTML = html;
+    }
+
+    function renderStatButton(m, isPaired) {
+      const isPos = m.pts > 0;
+      const sign = isPos ? `+${m.pts}` : `${m.pts}`;
+      const colorClasses = isPos
+        ? 'bg-[#16A34A]/20 hover:bg-[#16A34A]/35 border-[#16A34A]/70 text-white'
+        : 'bg-[#DC2626]/20 hover:bg-[#DC2626]/35 border-[#DC2626]/70 text-white';
+      const ptsColor = isPos ? 'text-green-400' : 'text-red-400';
+
+      return `
+        <button
+          onclick="logStat('${m.id}', null, this)"
+          class="flex items-center justify-between gap-2 px-3.5 ${isPaired ? 'py-3.5' : 'py-3'} rounded-xl border-2 text-left transition-all active:scale-95 ${colorClasses}"
+        >
+          <span class="text-xs sm:text-sm font-bold leading-tight">${m.label}</span>
+          <span class="text-sm sm:text-base font-black shrink-0 ${ptsColor}">${sign}</span>
+        </button>
+      `;
+    }
+
+    function renderCoachDiscretionBar() {
+      const vals = [-3, -2, -1, 1, 2, 3];
+      return `
+        <div class="mt-1 p-3 rounded-xl bg-[#D97706]/15 border-2 border-[#D97706]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-amber-300">Coach's Discretion (+/-)</div>
+            <div class="text-[11px] text-amber-200/70">Quick custom effort or leadership adjustment</div>
+          </div>
+          <div class="grid grid-cols-6 gap-1.5">
+            ${vals.map(v => {
+              const sign = v > 0 ? `+${v}` : `${v}`;
+              const btnCls = v > 0
+                ? 'bg-[#16A34A]/30 hover:bg-[#16A34A]/50 border-[#16A34A]/60 text-green-300'
+                : 'bg-[#DC2626]/30 hover:bg-[#DC2626]/50 border-[#DC2626]/60 text-red-300';
+              return `
+                <button
+                  onclick="logStat('coach_discretion', ${v}, this)"
+                  class="px-2.5 py-2 rounded-lg border font-black text-xs sm:text-sm transition-all active:scale-95 ${btnCls}"
+                >
+                  ${sign}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRecentLog() {
+      const pill = document.getElementById('eventCountPill');
+      const ticker = document.getElementById('recentLogTicker');
+      pill.textContent = `${state.events.length} event${state.events.length === 1 ? '' : 's'}`;
+
+      if (state.events.length === 0) {
+        ticker.innerHTML = `<span class="text-slate-500 italic">No stats logged yet. Select a player on the left and tap a stat on the right.</span>`;
+        return;
+      }
+
+      const recent = state.events.slice(0, 3);
+      ticker.innerHTML = recent.map((ev, idx) => {
+        const sign = ev.pts > 0 ? `+${ev.pts}` : `${ev.pts}`;
+        const ptsCls = ev.pts > 0 ? 'text-green-400' : 'text-red-400';
+        return `
+          <div class="inline-flex items-center gap-1.5 bg-[#0F172A] border border-slate-700/80 px-2.5 py-1 rounded-lg">
+            <span class="text-slate-500 font-mono text-[11px]">${ev.timestamp}</span>
+            <span class="text-slate-400 text-[11px]">[${ev.drill}]</span>
+            <span class="font-bold text-white">${ev.playerName}</span>
+            <span class="text-slate-300">${ev.label}</span>
+            <span class="font-black ${ptsCls}">(${sign})</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. LEADERBOARD & "KEEP / FIX" PLAYER PROGRESS CARDS
+    // =========================================================================
+
+    function renderLeaderboard() {
+      // Scope buttons
+      const scCurr = document.getElementById('scope-current');
+      const scSeas = document.getElementById('scope-season');
+      scCurr.className = state.reportScope === 'current'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#2563EB] text-white transition-all'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+      scSeas.className = state.reportScope === 'season'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#2563EB] text-white transition-all'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all';
+
+      const eventsList = getEventsForScope(state.reportScope);
+      const statsMap = computePlayerStats(eventsList);
+      const ranked = Object.values(statsMap).sort((a, b) => b.total - a.total || b.eventCount - a.eventCount);
+
+      // KPI Strip
+      const totalEvents = eventsList.length;
+      const leader = ranked[0];
+      const teamNet = ranked.reduce((sum, r) => sum + r.total, 0);
+      const practicesCount = state.reportScope === 'current' ? 1 : (state.history.length + 1);
+
+      document.getElementById('leaderboardKpis').innerHTML = `
+        <div class="bg-[#0F172A] border border-slate-700/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Practice Leader</div>
+          <div class="text-lg font-extrabold text-white mt-0.5">${leader && leader.eventCount > 0 ? `${leader.player.name} (${leader.total > 0 ? '+' : ''}${leader.total})` : '—'}</div>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-700/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Team Net Chaney</div>
+          <div class="text-lg font-extrabold ${teamNet >= 0 ? 'text-green-400' : 'text-red-400'} mt-0.5">${teamNet > 0 ? '+' : ''}${teamNet}</div>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-700/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Total Events Logged</div>
+          <div class="text-lg font-extrabold text-white mt-0.5">${totalEvents}</div>
+        </div>
+        <div class="bg-[#0F172A] border border-slate-700/80 rounded-xl p-3">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Practices Included</div>
+          <div class="text-lg font-extrabold text-blue-400 mt-0.5">${practicesCount}</div>
+        </div>
+      `;
+
+      // Table Rows
+      document.getElementById('leaderboardTableBody').innerHTML = ranked.map((r, idx) => {
+        const fmt = (n) => {
+          const s = n > 0 ? `+${n}` : `${n}`;
+          const c = n > 0 ? 'text-green-400' : (n < 0 ? 'text-red-400' : 'text-slate-400');
+          return `<span class="font-bold ${c}">${s}</span>`;
+        };
+        return `
+          <tr onclick="openPlayerCard('${r.player.id}')" class="hover:bg-slate-800/80 cursor-pointer transition-colors">
+            <td class="py-3 px-3 font-extrabold text-slate-400">#${idx + 1}</td>
+            <td class="py-3 px-3 font-extrabold text-white">${r.player.name}</td>
+            <td class="py-3 px-3 text-xs text-slate-400">${r.player.pos}</td>
+            <td class="py-3 px-3 text-right">${formatScoreBadge(r.total)}</td>
+            <td class="py-3 px-3 text-right">${fmt(r.defense)}</td>
+            <td class="py-3 px-3 text-right">${fmt(r.offense)}</td>
+            <td class="py-3 px-3 text-right">${fmt(r.additional)}</td>
+            <td class="py-3 px-3 text-right text-slate-300 font-semibold">${r.eventCount}</td>
+            <td class="py-3 px-3 text-right">
+              <span class="text-xs font-bold text-blue-400 hover:underline">View Card →</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openPlayerCard(playerId) {
+      const eventsList = getEventsForScope(state.reportScope);
+      const statsMap = computePlayerStats(eventsList);
+      const r = statsMap[playerId];
+      if (!r) return;
+
+      // Compute Top 2 Strengths (highest positive point contributors) & Top 2 Point Leaks (biggest negative drains)
+      const contributors = Object.entries(r.pointsByMetric).map(([mid, netPts]) => {
+        const label = mid === 'coach_discretion' ? "Coach's Discretion" : (METRIC_MAP[mid]?.label || mid);
+        return { mid, label, netPts, count: r.counts[mid] || 0 };
+      });
+
+      const strengths = contributors.filter(c => c.netPts > 0).sort((a, b) => b.netPts - a.netPts).slice(0, 2);
+      const leaks = contributors.filter(c => c.netPts < 0).sort((a, b) => a.netPts - b.netPts).slice(0, 2);
+      const allLogged = contributors.sort((a, b) => b.netPts - a.netPts);
+
+      const scopeTitle = state.reportScope === 'current'
+        ? `Practice: ${state.practiceLabel}`
+        : `Season Cumulative (${state.history.length + 1} Practice${state.history.length === 0 ? '' : 's'})`;
+
+      document.getElementById('playerCardContent').innerHTML = `
+        <div class="flex items-start justify-between border-b border-slate-700 pb-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-blue-400 font-extrabold">Paramus Varsity Girls Basketball • 2026–2027</div>
+            <h2 class="text-2xl font-black text-white mt-0.5">${r.player.name}</h2>
+            <div class="text-xs text-slate-400">Positions: ${r.player.pos} • ${scopeTitle}</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Chaney Total</div>
+            <div class="text-3xl font-black ${r.total > 0 ? 'text-green-400' : (r.total < 0 ? 'text-red-400' : 'text-slate-300')}">
+              ${r.total > 0 ? '+' : ''}${r.total}
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Split -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="print-light-card bg-[#0F172A] border border-slate-700 rounded-xl p-3 text-center">
+            <div class="text-[11px] uppercase text-slate-400 font-bold">Defense</div>
+            <div class="text-lg font-extrabold ${r.defense >= 0 ? 'text-green-400' : 'text-red-400'}">${r.defense > 0 ? '+' : ''}${r.defense}</div>
+          </div>
+          <div class="print-light-card bg-[#0F172A] border border-slate-700 rounded-xl p-3 text-center">
+            <div class="text-[11px] uppercase text-slate-400 font-bold">Offense</div>
+            <div class="text-lg font-extrabold ${r.offense >= 0 ? 'text-green-400' : 'text-red-400'}">${r.offense > 0 ? '+' : ''}${r.offense}</div>
+          </div>
+          <div class="print-light-card bg-[#0F172A] border border-slate-700 rounded-xl p-3 text-center">
+            <div class="text-[11px] uppercase text-slate-400 font-bold">Additional</div>
+            <div class="text-lg font-extrabold ${r.additional >= 0 ? 'text-green-400' : 'text-red-400'}">${r.additional > 0 ? '+' : ''}${r.additional}</div>
+          </div>
+        </div>
+
+        <!-- Keep / Fix Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="print-light-card bg-[#16A34A]/10 border border-[#16A34A]/40 rounded-xl p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-green-400 mb-2">✓ KEEP (Top Strengths)</div>
+            ${strengths.length > 0 ? strengths.map(s => `
+              <div class="flex items-center justify-between text-sm py-1 border-b border-green-500/20 last:border-0">
+                <span class="font-semibold">${s.label} <span class="text-xs text-slate-400">(x${s.count})</span></span>
+                <span class="font-black text-green-400">+${s.netPts}</span>
+              </div>
+            `).join('') : '<div class="text-xs text-slate-400 italic">No positive stats logged yet.</div>'}
+          </div>
+
+          <div class="print-light-card bg-[#DC2626]/10 border border-[#DC2626]/40 rounded-xl p-3.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-red-400 mb-2">✕ FIX (Biggest Point Leaks)</div>
+            ${leaks.length > 0 ? leaks.map(l => `
+              <div class="flex items-center justify-between text-sm py-1 border-b border-red-500/20 last:border-0">
+                <span class="font-semibold">${l.label} <span class="text-xs text-slate-400">(x${l.count})</span></span>
+                <span class="font-black text-red-400">${l.netPts}</span>
+              </div>
+            `).join('') : '<div class="text-xs text-slate-400 italic">No negative lapses logged yet.</div>'}
+          </div>
+        </div>
+
+        <!-- Full Stat Breakdown -->
+        <div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Full Stat Breakdown (${r.eventCount} Events)</div>
+          ${allLogged.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-52 overflow-y-auto pr-1">
+              ${allLogged.map(item => `
+                <div class="print-light-card flex items-center justify-between bg-[#0F172A] border border-slate-700/70 rounded-lg px-3 py-1.5 text-xs">
+                  <span class="font-medium">${item.label} <span class="text-slate-400">(${item.count})</span></span>
+                  <span class="font-extrabold ${item.netPts >= 0 ? 'text-green-400' : 'text-red-400'}">${item.netPts > 0 ? '+' : ''}${item.netPts}</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : '<div class="text-xs text-slate-400 italic">No events recorded for this player yet.</div>'}
+        </div>
+      `;
+
+      document.getElementById('playerCardModal').classList.remove('hidden');
+    }
+
+    function closePlayerCard() {
+      document.getElementById('playerCardModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 7. SUB / LINEUP MODAL
+    // =========================================================================
+
+    function openSubModal(target) {
+      subModalTargetTeam = target;
+      const is5v5 = state.courtMode === '10';
+      document.getElementById('subModalTitle').textContent = is5v5 ? '5v5 Scrimmage Lineups' : 'Select Active 5 On Court';
+      document.getElementById('subModalSubtitle').textContent = is5v5
+        ? 'Assign 5 players to Dark Pinnies and 5 players to White Pinnies.'
+        : 'Tap up to 5 players to display on the live console.';
+      document.getElementById('subModalTeamTabs').classList.toggle('hidden', !is5v5);
+      renderSubModal();
+      document.getElementById('subModal').classList.remove('hidden');
+    }
+
+    function closeSubModal() {
+      // Ensure selected player is in the active lineup
+      const visibleIds = state.courtMode === '5' ? state.active5 : [...state.dark5, ...state.white5];
+      if (!visibleIds.includes(state.selectedPlayerId) && visibleIds.length > 0) {
+        state.selectedPlayerId = visibleIds[0];
+      }
+      saveState();
+      document.getElementById('subModal').classList.add('hidden');
+      renderPlayerPanel();
+      renderStatPanel();
+    }
+
+    function setSubModalTeam(team) {
+      subModalTargetTeam = team;
+      renderSubModal();
+    }
+
+    function togglePlayerInLineup(pid) {
+      if (state.courtMode === '5') {
+        const idx = state.active5.indexOf(pid);
+        if (idx >= 0) {
+          if (state.active5.length > 1) state.active5.splice(idx, 1);
+        } else {
+          if (state.active5.length >= 5) {
+            showToast('Max 5 players on court. Tap an active player to sub them out first.', 'ℹ');
+            return;
+          }
+          state.active5.push(pid);
+        }
+      } else {
+        const targetArr = subModalTargetTeam === 'dark' ? state.dark5 : state.white5;
+        const otherArr = subModalTargetTeam === 'dark' ? state.white5 : state.dark5;
+
+        const idx = targetArr.indexOf(pid);
+        if (idx >= 0) {
+          if (targetArr.length > 1) targetArr.splice(idx, 1);
+        } else {
+          if (targetArr.length >= 5) {
+            showToast(`Max 5 players on ${subModalTargetTeam.toUpperCase()}. Sub someone out first.`, 'ℹ');
+            return;
+          }
+          // Remove from other team if they were on it
+          const otherIdx = otherArr.indexOf(pid);
+          if (otherIdx >= 0) otherArr.splice(otherIdx, 1);
+          targetArr.push(pid);
+        }
+      }
+      saveState();
+      renderSubModal();
+    }
+
+    function renderSubModal() {
+      const is5v5 = state.courtMode === '10';
+      if (is5v5) {
+        document.getElementById('darkCountBadge').textContent = state.dark5.length;
+        document.getElementById('whiteCountBadge').textContent = state.white5.length;
+
+        const darkTab = document.getElementById('subTabDark');
+        const whiteTab = document.getElementById('subTabWhite');
+        darkTab.className = subModalTargetTeam === 'dark'
+          ? 'flex-1 py-2 rounded-xl text-xs font-extrabold border bg-[#2563EB] border-blue-400 text-white transition-all'
+          : 'flex-1 py-2 rounded-xl text-xs font-extrabold border bg-[#0F172A] border-slate-700 text-slate-400 transition-all';
+        whiteTab.className = subModalTargetTeam === 'white'
+          ? 'flex-1 py-2 rounded-xl text-xs font-extrabold border bg-[#2563EB] border-blue-400 text-white transition-all'
+          : 'flex-1 py-2 rounded-xl text-xs font-extrabold border bg-[#0F172A] border-slate-700 text-slate-400 transition-all';
+      }
+
+      const grid = document.getElementById('subModalGrid');
+      grid.innerHTML = ROSTER.map(p => {
+        let badge = '';
+        let cardCls = 'bg-[#0F172A] border-slate-700 text-slate-300 hover:border-slate-500';
+
+        if (!is5v5) {
+          if (state.active5.includes(p.id)) {
+            cardCls = 'bg-[#2563EB]/25 border-[#2563EB] text-white';
+            badge = '<span class="text-[10px] font-black text-blue-300">ON COURT</span>';
+          }
+        } else {
+          if (state.dark5.includes(p.id)) {
+            cardCls = subModalTargetTeam === 'dark'
+              ? 'bg-[#2563EB]/30 border-[#2563EB] text-white'
+              : 'bg-slate-800 border-blue-500/50 text-slate-200';
+            badge = '<span class="text-[10px] font-black text-blue-300">DARK</span>';
+          } else if (state.white5.includes(p.id)) {
+            cardCls = subModalTargetTeam === 'white'
+              ? 'bg-[#2563EB]/30 border-[#2563EB] text-white'
+              : 'bg-slate-800 border-slate-400/50 text-slate-200';
+            badge = '<span class="text-[10px] font-black text-white">WHITE</span>';
+          }
+        }
+
+        return `
+          <button
+            onclick="togglePlayerInLineup('${p.id}')"
+            class="p-3 rounded-xl border-2 text-left transition-all active:scale-95 flex flex-col justify-between gap-1 ${cardCls}"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-sm font-extrabold truncate">${p.name}</span>
+              ${badge}
+            </div>
+            <span class="text-[11px] text-slate-400">Pos: ${p.pos}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('subModalStatus').textContent = is5v5
+        ? `Dark: ${state.dark5.length}/5 • White: ${state.white5.length}/5`
+        : `Selected: ${state.active5.length}/5 players`;
+    }
+
+    // =========================================================================
+    // 8. EXPORT CSV & PRACTICE HISTORY
+    // =========================================================================
+
+    function renderExportView() {
+      document.getElementById('exportCurrentSub').textContent =
+        `${state.practiceLabel} • ${state.events.length} events logged`;
+      const totalSeasonEvents = getEventsForScope('season').length;
+      document.getElementById('exportSeasonSub').textContent =
+        `${state.history.length + 1} practice(s) • ${totalSeasonEvents} total events`;
+
+      document.getElementById('historyCountBadge').textContent = `${state.history.length} saved`;
+
+      const listEl = document.getElementById('practiceHistoryList');
+      if (state.history.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-400 italic py-6 text-center bg-[#0F172A] rounded-xl border border-slate-800">No archived practices yet. Click "Save Practice &amp; Start New" after practice to archive it here.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.history.map((h, idx) => `
+        <div class="bg-[#0F172A] border border-slate-700/80 rounded-xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold text-white">${h.label}</div>
+            <div class="text-xs text-slate-400">${h.events.length} events • Saved ${h.savedAt}</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="exportArchivedCSV(${idx})" class="px-2.5 py-1.5 rounded-lg bg-[#16A34A]/20 hover:bg-[#16A34A]/35 border border-[#16A34A]/50 text-green-400 text-xs font-bold">
+              ⬇ CSV
+            </button>
+            <button onclick="openConfirmModal('deleteHistory', ${idx})" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-900/50 border border-slate-700 text-slate-400 hover:text-red-300 text-xs font-bold">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function buildChaneyCSV(eventsList) {
+      const statsMap = computePlayerStats(eventsList);
+      const headers = [
+        'Player',
+        'Positions',
+        ...METRICS.map(m => `${m.label} (${m.pts > 0 ? '+' : ''}${m.pts})`),
+        "Coach's Discretion (+/-)",
+        'Total'
+      ];
+
+      const escapeCSV = (val) => `"${String(val).replace(/"/g, '""')}"`;
+
+      const rows = ROSTER.map(p => {
+        const r = statsMap[p.id];
+        const metricCols = METRICS.map(m => r.counts[m.id] || 0);
+        return [
+          p.name,
+          p.pos,
+          ...metricCols,
+          r.discretion,
+          r.total
+        ].map(escapeCSV).join(',');
+      });
+
+      return [headers.map(escapeCSV).join(','), ...rows].join('\n');
+    }
+
+    function downloadCSVFile(csvText, filename) {
+      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV(scope) {
+      const eventsList = getEventsForScope(scope);
+      const csv = buildChaneyCSV(eventsList);
+      const safeLabel = state.practiceLabel.replace(/[^a-z0-9]+/gi, '_');
+      const filename = scope === 'current'
+        ? `Paramus_Chaney_Chart_${safeLabel}.csv`
+        : `Paramus_Chaney_Chart_Season_2026_2027.csv`;
+      downloadCSVFile(csv, filename);
+      showToast(`Exported ${filename}`, '⬇');
+    }
+
+    function exportArchivedCSV(idx) {
+      const h = state.history[idx];
+      if (!h) return;
+      const csv = buildChaneyCSV(h.events);
+      const safeLabel = h.label.replace(/[^a-z0-9]+/gi, '_');
+      downloadCSVFile(csv, `Paramus_Chaney_Chart_${safeLabel}.csv`);
+      showToast(`Exported ${h.label}`, '⬇');
+    }
+
+    // =========================================================================
+    // 9. CONFIRMATION MODAL & TOAST HELPERS
+    // =========================================================================
+
+    function openConfirmModal(actionType, payload = null) {
+      pendingConfirmAction = { actionType, payload };
+      const titleEl = document.getElementById('confirmTitle');
+      const msgEl = document.getElementById('confirmMessage');
+      const btnEl = document.getElementById('confirmActionBtn');
+
+      if (actionType === 'archive') {
+        titleEl.textContent = 'Save Practice & Start New?';
+        msgEl.textContent = `This will archive "${state.practiceLabel}" (${state.events.length} events) into Practice History and clear the live board for your next practice. Season Cumulative totals will remain intact.`;
+        btnEl.textContent = 'Save & Reset Live Board';
+        btnEl.className = 'px-4 py-2 rounded-xl bg-[#D97706] hover:bg-amber-500 text-white font-bold text-sm';
+      } else if (actionType === 'deleteHistory') {
+        const h = state.history[payload];
+        titleEl.textContent = 'Delete Archived Practice?';
+        msgEl.textContent = `Remove "${h?.label}" from Practice History? This will also remove its events from Season Cumulative totals.`;
+        btnEl.textContent = 'Delete Practice';
+        btnEl.className = 'px-4 py-2 rounded-xl bg-[#DC2626] hover:bg-red-500 text-white font-bold text-sm';
+      }
+
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    document.getElementById('confirmActionBtn').addEventListener('click', () => {
+      if (!pendingConfirmAction) return;
+      const { actionType, payload } = pendingConfirmAction;
+
+      if (actionType === 'archive') {
+        if (state.events.length > 0) {
+          state.history.unshift({
+            label: state.practiceLabel,
+            savedAt: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
+            events: [...state.events]
+          });
+        }
+        state.events = [];
+        state.practiceLabel = getTodayLabel();
+        saveState();
+        closeConfirmModal();
+        renderAll();
+        showToast('Practice archived & live board reset!', '✓');
+      } else if (actionType === 'deleteHistory') {
+        state.history.splice(payload, 1);
+        saveState();
+        closeConfirmModal();
+        renderExportView();
+        showToast('Archived practice removed.', '✕');
+      }
+    });
+
+    function showToast(message, icon = '✓') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    // Practice label input listener
+    document.getElementById('practiceLabelInput').addEventListener('input', (e) => {
+      state.practiceLabel = e.target.value;
+      saveState();
+    });
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
